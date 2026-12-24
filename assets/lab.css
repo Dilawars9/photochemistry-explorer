@@ -1,0 +1,65 @@
+button{font:inherit;color:var(--blue);background:none;cursor:pointer;border:0;padding:6px}
+button:hover{text-decoration:underline}
+.tabs,#presets,.panel-head,.plot-title,.control,figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tabs,#presets{justify-content:flex-start}
+.tabs button,#presets button{font-size:14px;border:1px solid var(--line);padding:9px 16px}
+.tabs button[aria-pressed=true],#presets button[aria-pressed=true]{background:var(--tab);color:white;border-color:var(--tab)}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 336px;border:1px solid var(--line);margin-top:14px;align-items:start;border-radius:10px;background:var(--soft)}
+.plots{min-width:0;position:sticky;top:0;border-radius:9px 0 0 9px;background:var(--plot);color:#eef5ff}
+.plot-title{padding:18px 20px 0;font-size:15px}
+.plot-title span{color:#bdcde6;font-size:12px}
+#visual{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+#visual.rates{grid-template-columns:1fr}
+figure{margin:0;min-width:0;position:relative}
+canvas{display:block;width:100%;height:300px}
+#mesh canvas{touch-action:pan-y;cursor:grab}
+#visual.rates canvas{height:340px}
+.plots figcaption,.plots figcaption button{font-family:inherit;line-height:1.4;font-size:12px;color:#c7d5ed;padding:0 12px 12px;margin:0}
+.plots figcaption button{padding:0;text-decoration:underline}
+#numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 0;border-top:1px solid #3d526d}
+#numbers div{padding:0 14px;border-right:1px solid #3d526d}
+#numbers div:last-child{border:none}
+#numbers span{font-size:12px;color:#bdcde6;display:block}
+#numbers b{font-size:clamp(16px,1.6vw,22px);font-weight:500;font-variant-numeric:tabular-nums}
+.interpret{border-radius:0 0 0 9px;background:var(--paper);color:var(--ink);padding:20px 22px;font-size:15px}
+.interpret p{margin:0 0 7px}
+#values{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#formula,[data-eq]{max-width:100%;overflow-x:auto}
+.katex-display{margin:.6em 0;text-align:left}
+.katex-display>.katex{text-align:left}
+aside{min-width:0;padding:19px 20px;font-size:14px}
+.panel-head h2{font-size:22px;margin:0}
+#presets{gap:6px;margin:10px 0 14px}
+#presets button{padding:5px 9px;font-size:13px}
+.control{margin:10px 0;gap:0}
+.control input{width:100%;margin:3px 0;accent-color:var(--blue);cursor:pointer}
+output{font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer}
+aside details{padding:8px 0}
+aside p{font-size:13px;color:var(--muted);line-height:1.5;margin:13px 0}
+.caution{font-size:13px;margin:14px 0 46px;max-width:85ch}
+#theory{max-width:820px;padding-bottom:38px}
+#theory h2{margin:0 0 20px}
+#theory summary{font-size:17px}
+#theory p{margin:16px 0}
+#theory details:last-child{border-bottom:1px solid var(--line)}
+main footer{padding:20px 0 40px;display:block}
+[hidden]{display:none!important}
+@media(max-width:1120px){.bench{grid-template-columns:minmax(0,1fr) 295px}aside{padding:14px}.plots figcaption{font-size:11px}}
+@media(max-width:950px){.bench{display:flex;flex-direction:column;align-items:stretch}.plots{position:static}#controls{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}#controls details,#controls p{grid-column:1/-1}aside{padding:18px}}
+@media(max-width:640px){.tabs button{padding:6px 9px;font-size:13px}#visual{grid-template-columns:1fr}canvas{height:235px}#numbers{grid-template-columns:1fr 1fr;row-gap:12px}.interpret{padding:16px}.plot-title{padding:12px}.control{font-size:13px}#controls{column-gap:14px}.lab-title{padding:21px 0 5px}.katex{font-size:1em}.plots figcaption{font-size:12px}#visual.rates canvas{height:260px}}
+@media(max-width:410px){#controls{display:block}}
+
+@media(max-width:640px){
+ #formula .katex{font-size:clamp(.64rem,3.45vw,.92rem)}
+ .bench{display:grid;grid-template-columns:minmax(0,1fr)}
+ .plots,#visual{display:contents}
+ .plot-title,#mesh,#slice,#numbers{background:var(--plot);color:#eef5ff}
+ #slice{position:sticky;top:0;z-index:2}
+ #slice canvas,#visual.rates canvas{height:clamp(175px,29vh,245px)}
+ .interpret{order:2}
+ aside{order:1}
+}
+@media(max-height:510px){#slice,.plots{position:static}}
+@media(max-width:640px){.plots figcaption,.plots figcaption button{color:#c7d5ed}.interpret{color:var(--ink)}}

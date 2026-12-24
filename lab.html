@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parameter lab · Photochemistry Explorer</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/lab.css">
+<script defer src="assets/site.js"></script>
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/surfaces.js"></script>
+<script defer src="assets/models.js"></script>
+<script defer src="assets/lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lab</a>
+<header><a class="identity" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" width="38" height="38" aria-hidden="true" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+<path d="M2 8 Q20 32 38 8M2 3 Q20 25 38 3M2 14 Q20 35 38 14M2 32 Q20 8 38 32M2 37 Q20 15 38 37"/>
+</svg><div>Photochemistry Explorer<span>Dilawar Singh Sisodiya</span></div></a>
+<nav aria-label="Project"><a href="index.html">Pathways</a><a href="lab.html" aria-current="page">Parameter lab</a><a href="#theory">Theory</a><a href="https://dilawars9.github.io/">Academic site ↗</a></nav></header>
+<main id="main">
+<div class="lab-title"><p class="eyebrow">Parameter lab</p><h1>What changes the landscape?</h1>
+<p>Change one parameter at a time and compare the highlighted cut with its energy profile.</p></div>
+<noscript>Enable JavaScript to use the plots. <a href="https://github.com/Dilawars9/photochemistry-explorer/blob/main/docs/model-guide.md">Read the model guide</a>.</noscript>
+<div class="tabs" role="group" aria-label="Model">
+<button data-lab="ci" aria-pressed="true">01 · Conical intersections</button>
+<button data-lab="wells" aria-pressed="false">02 · Electronic states</button>
+<button data-lab="rates" aria-pressed="false">03 · Lifetimes</button></div>
+<div class="bench">
+<div class="plots">
+<div class="plot-title"><b id="classification"></b><span id="units"></span></div>
+<div id="visual">
+<figure id="mesh"><canvas tabindex="0" aria-label="Energy surfaces. Drag or use arrow keys to rotate."></canvas>
+<figcaption>Drag or use arrow keys to rotate <button id="camera">Reset view</button></figcaption></figure>
+<figure id="slice"><canvas aria-label="Cross-section of the surfaces along the selected direction"></canvas><figcaption id="slice-note"></figcaption></figure>
+</div>
+<div id="numbers"></div>
+<div class="interpret"><p class="eyebrow">Reading the graph</p><p id="insight"></p>
+<div id="formula"></div><p id="values"></p></div>
+</div>
+<aside><div class="panel-head"><h2>Parameters</h2><button id="reset">Reset</button></div>
+<div id="presets"></div><div id="controls"></div></aside>
+</div>
+<p class="caution">These are analytical models. The energy and coordinate scales are arbitrary. The lifetime calculation uses independent example rates. It takes no input from the energy surfaces.</p>
+<section id="theory">
+<p class="eyebrow">From the equations to the plots</p>
+<h2>Three experiments to try</h2>
+<details open><summary>01 &nbsp; When does a tilt turn a peaked intersection into a sloped one?</summary>
+<p>Choose <b>Sloped</b>. Set tilt to 0.8, then 1.0, then 1.4. Watch the upper surface immediately to the left of the origin. Now rotate the cut to 90°. A single slice can miss the downhill direction.</p>
+<div data-eq="m=E_0+c(g^2+h^2)+t(g\cos\phi+h\sin\phi)"></div>
+<div data-eq="\mathbf H_{\delta=0}=m\mathbf I+\begin{pmatrix} ag &amp; bh\\ bh &amp; -ag\end{pmatrix}"></div>
+<p>The two eigenvalues are the mean energy plus or minus the distance from the degeneracy in scaled coordinates. In the gapped comparison we add a smooth regularizing term under the square root. It is a different model from the real two-state matrix above.</p>
+<div data-eq="E_\pm=m\pm\sqrt{(ag)^2+(bh)^2+\delta^2}"></div>
+<p>The centre energy and quadratic curvature shift both sheets equally. The tilt has strength <i>t</i> and heading φ measured from positive <i>g</i> toward <i>h</i>. The coefficients <i>a</i> and <i>b</i> set how quickly the sheets split along each axis. With δ = 0 the outward slope of the upper sheet at the origin is</p>
+<div data-eq="D_\theta E_+=t\cos(\theta-\phi)+\sqrt{a^2\cos^2\theta+b^2\sin^2\theta}."></div>
+<p>Rescale to coordinates (ag, bh). The length of the tilt vector in this plane gives the threshold below. If ρ &lt; 1 every outward slope is positive. At ρ = 1 one slope vanishes to first order. Above 1 at least one direction slopes downhill. These labels describe this two-dimensional branching plane only.</p>
+<div data-eq="\rho=t\sqrt{(\cos\phi/a)^2+(\sin\phi/b)^2}"></div>
+<p>Choose <b>Gapped</b> to lift the degeneracy. The smallest gap becomes 2δ. A positive δ does not measure a transfer probability. <a href="https://doi.org/10.1039/D1CP05028A">Read about CI topography</a>.</p>
+</details>
+<details><summary>02 &nbsp; Why can absorption and emission have different energies?</summary>
+<p>Each state has its own minimum energy, horizontal displacement and two quadratic coefficients. The second coordinate has its minimum at zero. The coefficients are half the corresponding second derivatives.</p>
+<div data-eq="E_i(x,y)=e_i+k_i(x-x_i)^2+\ell_i y^2,\quad i=S_0,S_1,T_1"></div>
+<p>Select <b>Electronic states</b>. Compare the singlet gaps at the ground and excited minima. Move the excited minimum towards the ground minimum. At coincident minima both vertical gaps agree, even when the curvatures differ.</p>
+<div data-eq="\Delta E_{\rm abs}-\Delta E_{\rm em}=(k_0+k_1)(x_1-x_0)^2"></div>
+<p>The 2D plot samples (x,y) = (s cos θ, s sin θ). Rotate it to 90° to isolate the effect of the second coordinate. The vertical gaps in the readout always use the actual minima. State names track the chosen curves, even if the ordering changes. A negative gap invalidates the usual photon interpretation.</p>
+</details>
+<details><summary>03 &nbsp; Does a shorter lifetime mean brighter fluorescence?</summary>
+<p>Try <b>Faster emission</b> and <b>More internal conversion</b>. These give the same total decay rate. Compare the fraction that emits a photon. The model starts with a normalized singlet population of one and assumes three independent first-order channels with no repopulation.</p>
+<div data-eq="K=k_{\rm r}+k_{\rm IC}+k_{\rm ISC},\quad P(t)=\exp(-Kt)"></div>
+<div data-eq="\tau=1/K,\qquad \tau_{\rm rad}=1/k_{\rm r},\qquad \Phi_{\rm F}=k_{\rm r}/K"></div>
+<p>The formation fraction for channel <i>i</i> at time <i>t</i> is (kᵢ/K)[1 − P(t)]. The curves track accumulated exits, including transfer into the triplet channel. Subsequent triplet decay is outside this model. <a href="https://goldbook.iupac.org/terms/view/R05064">IUPAC on radiative lifetime</a>.</p>
+</details>
+</section>
+<footer><a href="index.html">← Guided pathways</a> · <a href="https://github.com/Dilawars9/photochemistry-explorer/blob/main/docs/model-guide.md">Model guide</a> · <a href="https://github.com/Dilawars9/photochemistry-explorer">Source</a></footer>
+</main></body></html>
